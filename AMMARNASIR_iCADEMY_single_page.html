@@ -1,158 +1,542 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
   <title>AMMARNASIR+//i\-CADEMY | Chemistry (4/5/6)</title>
   <meta name="theme-color" content="#0b1220"/>
+  <!-- تحسين الخطوط بإضافة خط عصري يدعم العربية -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
   <style>
-    :root{
-      --bg0:#060a14; --bg1:#0b1220; --bg2:#0f1b33;
-      --card:rgba(255,255,255,.06); --line:rgba(255,255,255,.10);
-      --text:rgba(255,255,255,.92); --muted:rgba(255,255,255,.70); --muted2:rgba(255,255,255,.55);
-      --accent:#7aa7ff; --good:#5eead4; --warn:#fbbf24; --bad:#fb7185;
-      --shadow: 0 18px 60px rgba(0,0,0,.55); --r:18px;
+    :root {
+      --bg0: #060a14;
+      --bg1: #0b1220;
+      --bg2: #0f1b33;
+      --card: rgba(255, 255, 255, 0.06);
+      --card-hover: rgba(255, 255, 255, 0.1);
+      --line: rgba(255, 255, 255, 0.10);
+      --text: rgba(255, 255, 255, 0.92);
+      --muted: rgba(255, 255, 255, 0.70);
+      --muted2: rgba(255, 255, 255, 0.55);
+      --accent: #7aa7ff;
+      --accent-light: rgba(122, 167, 255, 0.2);
+      --good: #5eead4;
+      --warn: #fbbf24;
+      --bad: #fb7185;
+      --shadow: 0 18px 60px rgba(0, 0, 0, 0.55);
+      --r: 18px;
+      --transition: all 0.2s ease;
     }
-    *{box-sizing:border-box}
-    body{
-      margin:0; font-family: system-ui,-apple-system,Segoe UI,Roboto,Arial; color:var(--text);
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Cairo', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      color: var(--text);
       background:
-        radial-gradient(1200px 700px at 18% 8%, rgba(122,167,255,.16), transparent 55%),
-        radial-gradient(1000px 700px at 82% 18%, rgba(251,113,133,.12), transparent 55%),
-        radial-gradient(900px 600px at 55% 92%, rgba(94,234,212,.10), transparent 60%),
+        radial-gradient(1200px 700px at 18% 8%, rgba(122, 167, 255, 0.16), transparent 55%),
+        radial-gradient(1000px 700px at 82% 18%, rgba(251, 113, 133, 0.12), transparent 55%),
+        radial-gradient(900px 600px at 55% 92%, rgba(94, 234, 212, 0.10), transparent 60%),
         linear-gradient(160deg, var(--bg0), var(--bg1), var(--bg2));
-      min-height:100vh; overflow-x:hidden;
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6;
     }
-    a{color:inherit}
-    .wrap{max-width:1200px;margin:0 auto;padding:18px}
-    header{
-      position:sticky;top:0;z-index:50;
-      backdrop-filter: blur(12px);
-      background: linear-gradient(to bottom, rgba(6,10,20,.86), rgba(6,10,20,.55));
-      border-bottom:1px solid var(--line);
+
+    a {
+      color: inherit;
+      text-decoration: none;
     }
-    .topbar{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:14px 18px}
-    .brand{display:flex;gap:12px;align-items:center}
-    .logo{
-      width:44px;height:44px;border-radius:14px;
-      background: radial-gradient(circle at 30% 30%, rgba(122,167,255,.85), rgba(251,113,133,.35), rgba(94,234,212,.25));
-      box-shadow:0 10px 30px rgba(0,0,0,.35);
-      position:relative;overflow:hidden;
+
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 18px;
     }
-    .logo::after{
-      content:""; position:absolute; inset:-40%;
-      background: conic-gradient(from 180deg, rgba(255,255,255,.0), rgba(255,255,255,.18), rgba(255,255,255,.0));
+
+    /* الهيدر مع تمويه أفضل */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      background: linear-gradient(to bottom, rgba(6, 10, 20, 0.9), rgba(6, 10, 20, 0.6));
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+    }
+
+    .brand {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: radial-gradient(circle at 30% 30%, rgba(122, 167, 255, 0.85), rgba(251, 113, 133, 0.35), rgba(94, 234, 212, 0.25));
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .logo::after {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: conic-gradient(from 180deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0));
       animation: spin 4.8s linear infinite;
     }
-    @keyframes spin{to{transform:rotate(360deg)}}
-    .brand h1{margin:0;font-size:16px;letter-spacing:.2px}
-    .brand .sub{margin-top:2px;font-size:12px;color:var(--muted)}
-    .controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-    .pill{
-      border:1px solid var(--line); background:rgba(255,255,255,.04);
-      padding:8px 10px;border-radius:999px;font-size:12px;color:var(--muted);
-      display:flex;gap:8px;align-items:center
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
     }
-    .btn{
-      border:1px solid var(--line); background:rgba(255,255,255,.06);
-      padding:10px 12px;border-radius:14px;color:var(--text);
-      cursor:pointer;transition:transform .08s ease, background .2s ease;
-      display:inline-flex;gap:8px;align-items:center;justify-content:center;
-      user-select:none
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
     }
-    .btn:hover{background:rgba(255,255,255,.10)}
-    .btn:active{transform:scale(.98)}
-    .btn.primary{background:linear-gradient(135deg, rgba(122,167,255,.35), rgba(94,234,212,.20));border-color:rgba(122,167,255,.35)}
-    .btn.ghost{background:transparent}
-    .grid{display:grid;gap:14px}
-    .grid.cols{grid-template-columns: 320px 1fr}
-    @media (max-width: 980px){.grid.cols{grid-template-columns:1fr}}
-    .card{
-      background:var(--card);
-      border:1px solid var(--line);
-      border-radius:var(--r);
+
+    .brand .sub {
+      margin-top: 2px;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .controls {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.04);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      backdrop-filter: blur(4px);
+    }
+
+    .btn {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.06);
+      padding: 10px 14px;
+      border-radius: 14px;
+      color: var(--text);
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      backdrop-filter: blur(4px);
+    }
+
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn.primary {
+      background: linear-gradient(135deg, rgba(122, 167, 255, 0.35), rgba(94, 234, 212, 0.20));
+      border-color: rgba(122, 167, 255, 0.35);
+    }
+
+    .btn.primary:hover {
+      background: linear-gradient(135deg, rgba(122, 167, 255, 0.5), rgba(94, 234, 212, 0.3));
+    }
+
+    .btn.ghost {
+      background: transparent;
+      border-color: transparent;
+    }
+
+    .btn.ghost:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: var(--line);
+    }
+
+    /* الشبكة والبطاقات */
+    .grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .grid.cols {
+      grid-template-columns: 320px 1fr;
+    }
+
+    @media (max-width: 980px) {
+      .grid.cols { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--r);
       box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+      transition: var(--transition);
     }
-    .card .hd{padding:14px 14px 10px;border-bottom:1px solid var(--line)}
-    .card .hd .t{font-weight:800}
-    .card .hd .d{color:var(--muted);font-size:12px;margin-top:4px;line-height:1.6}
-    .card .bd{padding:14px}
-    .tabs{display:flex;gap:8px;flex-wrap:wrap}
-    .tab{
-      padding:10px 12px;border-radius:14px;
-      border:1px solid var(--line); background:rgba(255,255,255,.05);
-      cursor:pointer;font-weight:700;font-size:13px;color:var(--muted);
+
+    .card:hover {
+      background: var(--card-hover);
     }
-    .tab.active{background:rgba(122,167,255,.18); color:var(--text); border-color:rgba(122,167,255,.25)}
-    .section{display:none}
-    .section.active{display:block}
-    .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-    .muted{color:var(--muted)}
-    .muted2{color:var(--muted2)}
-    .small{font-size:12px}
-    .kpi{display:flex;gap:10px;flex-wrap:wrap}
-    .kpi .box{
-      padding:10px 12px;border-radius:14px;border:1px solid var(--line);
-      background:rgba(255,255,255,.04);min-width:150px
+
+    .card .hd {
+      padding: 14px 14px 10px;
+      border-bottom: 1px solid var(--line);
     }
-    .kpi .box b{display:block}
-    .kpi .box span{color:var(--muted);font-size:12px}
-    .divider{height:1px;background:var(--line);margin:12px 0}
-    input, select, textarea{
-      background:rgba(0,0,0,.28);
-      border:1px solid var(--line);
-      color:var(--text);
-      border-radius:14px;
-      padding:10px 12px;
-      outline:none;
-      width:100%;
-      font-family:inherit;
+
+    .card .hd .t {
+      font-weight: 800;
+      font-size: 1.1rem;
     }
-    textarea{min-height:120px;resize:vertical}
-    .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-    @media (max-width:780px){.two{grid-template-columns:1fr}}
-    .viewer{
-      width:100%; height:68vh;
-      border:1px solid var(--line);
-      border-radius:16px;
-      background:rgba(0,0,0,.25);
-      overflow:hidden;
+
+    .card .hd .d {
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-top: 4px;
+      line-height: 1.6;
     }
-    .hint{
-      padding:10px 12px;border-radius:14px;border:1px dashed rgba(255,255,255,.18);
-      background:rgba(255,255,255,.03);color:var(--muted);font-size:12px;line-height:1.7
+
+    .card .bd {
+      padding: 14px;
     }
-    .chat{display:flex;flex-direction:column;gap:10px;height:68vh}
-    .msgs{
-      flex:1;overflow:auto;border:1px solid var(--line);border-radius:16px;
-      background:rgba(0,0,0,.22);padding:12px;
+
+    /* علامات التبويب */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
     }
-    .msg{margin:10px 0;display:flex;gap:10px}
-    .bubble{
-      padding:10px 12px;border-radius:16px;max-width:92%;
-      border:1px solid rgba(255,255,255,.12);
-      background:rgba(255,255,255,.05);
-      line-height:1.8; white-space:pre-wrap;
+
+    .tab {
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.05);
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--muted);
+      transition: var(--transition);
+      backdrop-filter: blur(4px);
     }
-    .me{justify-content:flex-end}
-    .me .bubble{background:rgba(122,167,255,.14);border-color:rgba(122,167,255,.22)}
-    .ai .bubble{background:rgba(94,234,212,.09);border-color:rgba(94,234,212,.18)}
-    .tag{font-size:11px;color:var(--muted2);margin-bottom:4px}
-    .footer{padding:18px 0;color:var(--muted2);font-size:12px;text-align:center}
-    .watermark{
-      position:fixed;left:10px;bottom:10px;z-index:10;
-      font-size:11px;color:rgba(255,255,255,.14);
-      pointer-events:none;user-select:none;
+
+    .tab:hover {
+      background: rgba(122, 167, 255, 0.15);
+      border-color: var(--accent);
+    }
+
+    .tab.active {
+      background: var(--accent-light);
+      color: var(--text);
+      border-color: var(--accent);
+      box-shadow: 0 2px 8px rgba(122, 167, 255, 0.2);
+    }
+
+    /* الأقسام */
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* عناصر مساعدة */
+    .row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .muted2 {
+      color: var(--muted2);
+    }
+
+    .small {
+      font-size: 0.8rem;
+    }
+
+    .kpi {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .kpi .box {
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(0, 0, 0, 0.2);
+      min-width: 150px;
+      flex: 1;
+      backdrop-filter: blur(4px);
+    }
+
+    .kpi .box b {
+      display: block;
+      font-size: 0.9rem;
+    }
+
+    .kpi .box span {
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--line);
+      margin: 14px 0;
+    }
+
+    /* حقول الإدخال */
+    input, select, textarea {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--line);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 10px 14px;
+      outline: none;
+      width: 100%;
+      font-family: inherit;
+      transition: var(--transition);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(122, 167, 255, 0.2);
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    /* شبكة عمودين */
+    .two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 780px) {
+      .two { grid-template-columns: 1fr; }
+    }
+
+    /* عارض PDF */
+    .viewer {
+      width: 100%;
+      height: 68vh;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .viewer embed {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* مربعات التلميح */
+    .hint {
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px dashed rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--muted);
+      font-size: 0.85rem;
+      line-height: 1.7;
+      backdrop-filter: blur(4px);
+    }
+
+    /* الدردشة */
+    .chat {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      height: 68vh;
+    }
+
+    .msgs {
+      flex: 1;
+      overflow-y: auto;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(0, 0, 0, 0.22);
+      padding: 12px;
+    }
+
+    .msg {
+      margin: 10px 0;
+      display: flex;
+      gap: 10px;
+    }
+
+    .bubble {
+      padding: 10px 14px;
+      border-radius: 18px;
+      max-width: 92%;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.05);
+      line-height: 1.8;
+      white-space: pre-wrap;
+      font-size: 0.9rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .me {
+      justify-content: flex-end;
+    }
+
+    .me .bubble {
+      background: rgba(122, 167, 255, 0.14);
+      border-color: rgba(122, 167, 255, 0.22);
+    }
+
+    .ai .bubble {
+      background: rgba(94, 234, 212, 0.09);
+      border-color: rgba(94, 234, 212, 0.18);
+    }
+
+    .tag {
+      font-size: 0.7rem;
+      color: var(--muted2);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    /* تذييل */
+    .footer {
+      padding: 18px 0;
+      color: var(--muted2);
+      font-size: 0.8rem;
+      text-align: center;
+      border-top: 1px solid var(--line);
+      margin-top: 20px;
+    }
+
+    /* علامة مائية */
+    .watermark {
+      position: fixed;
+      left: 10px;
+      bottom: 10px;
+      z-index: 10;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.14);
+      pointer-events: none;
+      user-select: none;
       transform: rotate(-8deg);
+      white-space: nowrap;
     }
-    .toast{
-      position:fixed;right:12px;bottom:12px;z-index:9999;
-      padding:10px 12px;border-radius:14px;border:1px solid var(--line);
-      background:rgba(12,18,40,.86);box-shadow:var(--shadow);
-      display:none;max-width:min(520px, 92vw);
+
+    /* إشعار منبثق */
+    .toast {
+      position: fixed;
+      right: 12px;
+      bottom: 12px;
+      z-index: 9999;
+      padding: 12px 18px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(12, 18, 40, 0.9);
+      backdrop-filter: blur(8px);
+      box-shadow: var(--shadow);
+      display: none;
+      max-width: min(520px, 92vw);
+      font-size: 0.9rem;
+      font-weight: 600;
+      animation: slideIn 0.2s ease;
     }
-    .toast.show{display:block}
-    code{background:rgba(0,0,0,.25);border:1px solid var(--line);padding:2px 6px;border-radius:10px}
+
+    .toast.show {
+      display: block;
+    }
+
+    @keyframes slideIn {
+      from { transform: translateX(20px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    /* أكواد */
+    code {
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--line);
+      padding: 2px 6px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+    }
+
+    /* تخصيص اسم الباحث */
+    .researcher-name {
+      color: var(--good);
+      font-weight: 600;
+      border-bottom: 1px dotted var(--good);
+    }
+
+    /* منطقة رفع الملفات */
+    .file-upload-area {
+      background: rgba(0, 0, 0, 0.2);
+      border: 2px dashed var(--accent);
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+      margin: 15px 0;
+    }
+
+    .file-upload-area.drag-over {
+      background: rgba(122, 167, 255, 0.1);
+      border-color: var(--good);
+    }
   </style>
 </head>
 <body>
@@ -210,8 +594,8 @@
 
           <div class="hint" id="deployHint">
             <b>مهم:</b> حتى تعمل الـPDF والبحث بشكل صحيح، افتح الصفحة عبر رابط (GitHub Pages/Netlify) أو عبر سيرفر محلي. فتحها مباشرة كملف (file://) قد يسبب مشاكل.
-            <div style="margin-top:8px">ضع ملفات PDF بنفس مجلد هذه الصفحة بأسماء:</div>
-            <div style="margin-top:6px"><code>book_g4.pdf</code> • <code>book_g5.pdf</code> • <code>book_g6.pdf</code> • <code>teacher_guide.pdf</code></div>
+            <div style="margin-top:8px">يمكنك أيضاً <b>رفع ملف PDF يدوياً</b> من جهازك باستخدام الخيارات أدناه.</div>
+            <div style="margin-top:8px; color: var(--good);">🔬 الباحث: <span class="researcher-name">Ammar Nasir Hussein al-Mantafji</span></div>
           </div>
         </div>
       </div>
@@ -226,9 +610,25 @@
             <div class="two">
               <div>
                 <div class="row">
-                  <button class="btn primary" id="openPdfBtn">فتح PDF</button>
+                  <button class="btn primary" id="openPdfBtn">فتح PDF (من المسار)</button>
                   <button class="btn" id="buildIndexBtn">بناء فهرس النص (مرة واحدة)</button>
                   <button class="btn" id="clearIndexBtn">مسح الفهرس</button>
+                </div>
+                <div class="divider"></div>
+                <div class="file-upload-area" id="uploadArea">
+                  <div style="margin-bottom: 10px;">
+                    <i class="fas fa-cloud-upload-alt" style="font-size: 2rem; color: var(--accent);"></i>
+                  </div>
+                  <div class="row" style="justify-content: center;">
+                    <button class="btn primary" id="uploadPdfBtn">
+                      <i class="fas fa-upload"></i> رفع PDF من جهازي
+                    </button>
+                    <input type="file" id="pdfFileInput" accept=".pdf" style="display: none;">
+                    <button class="btn" id="resetPdfBtn" style="display: none;">
+                      <i class="fas fa-times"></i> إلغاء الملف المرفوع
+                    </button>
+                  </div>
+                  <div class="small muted" style="margin-top: 8px;" id="uploadStatus"></div>
                 </div>
                 <div class="divider"></div>
                 <div class="row">
@@ -425,7 +825,7 @@
             <div class="hint" id="howText">
               <b>طريقة الاستخدام:</b><br/><br/>
               1) اختر المرحلة.<br/>
-              2) افتح “الكتاب” → “فتح PDF”.<br/>
+              2) افتح “الكتاب” → “فتح PDF” أو ارفع ملف PDF يدوياً.<br/>
               3) “بناء فهرس النص” مرة واحدة ثم ابحث عن الموضوع.<br/>
               4) “إضافة مقتطفات” ثم اسأل AI ليجيب بدقة مع صفحات.<br/>
               5) “الملزمة” للشرح المفصل + أمثلة + حلول خطوة بخطوة.<br/>
@@ -437,304 +837,792 @@
       </div>
     </div>
 
-    <div class="footer">© AMMARNASIR+//i\-CADEMY • Single-file HTML • PDF-first learning • Student BYO AI Key</div>
+    <div class="footer">© AMMARNASIR+//i\-CADEMY • Single-file HTML • PDF-first learning • Student BYO AI Key • Researcher: Ammar Nasir Hussein al-Mantafji</div>
   </main>
 
   <div class="toast" id="toast"></div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.js"></script>
+  <script src="https://kit.fontawesome.com/your-fontawesome-kit.js" crossorigin="anonymous"></script>
+  <!-- استخدم Font Awesome من CDN بدلاً من kit إن لم يكن متاحاً -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
 
   <script>
-  const LS = {lang:"i_lang", grade:"i_grade", notes:"i_notes_v1", solutions:"i_solutions_v1", wazari:"i_wazari_v1", ai:"i_ai_v1", pdfIndex:"i_pdf_index_v1"};
-  let lang = localStorage.getItem(LS.lang) || "ar";
-  let grade = localStorage.getItem(LS.grade) || "g6";
-  let page = "book";
+    (function() {
+      // تعريف المتغيرات العامة
+      const LS = {
+        lang: "i_lang",
+        grade: "i_grade",
+        notes: "i_notes_v1",
+        solutions: "i_solutions_v1",
+        wazari: "i_wazari_v1",
+        ai: "i_ai_v1",
+        pdfIndex: "i_pdf_index_v1"
+      };
 
-  const PDF_FILES = {g4:"book_g4.pdf", g5:"book_g5.pdf", g6:"book_g6.pdf", guide:"teacher_guide.pdf"};
+      let lang = localStorage.getItem(LS.lang) || "ar";
+      let grade = localStorage.getItem(LS.grade) || "g6";
+      let page = "book";
 
-  let pdfDoc=null;
-  let pdfTextIndex=null;
-  let lastSearchSnips=[];
+      const PDF_FILES = {
+        g4: "book_g4.pdf",
+        g5: "book_g5.pdf",
+        g6: "book_g6.pdf",
+        guide: "teacher_guide.pdf"
+      };
 
-  const $ = (id)=>document.getElementById(id);
-  function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"), 2600); }
-  function setLang(newLang){ lang=newLang; localStorage.setItem(LS.lang,lang); document.documentElement.lang=lang; document.documentElement.dir=(lang==="ar")?"rtl":"ltr"; renderTexts(); }
-  function norm(s){ return (s||"").toLowerCase().replace(/[\u064B-\u065F\u0670]/g,"").replace(/[^\p{L}\p{N}\s]+/gu," ").replace(/\s+/g," ").trim(); }
-  function tokens(s){ const stop=new Set(["من","الى","على","في","عن","مع","هذا","هذه","ذلك","تلك","the","and","or","to","of","in","on","a","an"]); return Array.from(new Set(norm(s).split(" ").filter(w=>w.length>1 && !stop.has(w)))).slice(0,24); }
-  function scorePage(toks,text){ const nt=norm(text); let sc=0; for(const w of toks){ if(nt.includes(w)) sc+=3; if(w.length>=5 && nt.includes(w.slice(0,4))) sc+=1; } return sc; }
-  function currentPdfFile(){ if(grade==="g4") return PDF_FILES.g4; if(grade==="g5") return PDF_FILES.g5; return PDF_FILES.g6; }
-  function escapeHtml(str){ return (str||"").replace(/[&<>"']/g, m=>({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;" }[m])); }
+      let pdfDoc = null;
+      let pdfTextIndex = null;
+      let lastSearchSnips = []; // مقتطفات آخر بحث
+      let uploadedPdfBlobUrl = null; // رابط الملف المرفوع
 
-  function activateTabs(){
-    document.querySelectorAll("#gradeTabs .tab").forEach(b=>b.classList.toggle("active", b.dataset.grade===grade));
-    document.querySelectorAll("#pageTabs .tab").forEach(b=>b.classList.toggle("active", b.dataset.page===page));
-    document.querySelectorAll(".section").forEach(s=>s.classList.toggle("active", s.id==="sec-"+page));
-    $("pWaz").style.display = (grade==="g6") ? "" : "none";
-  }
+      // دوال مساعدة
+      const $ = (id) => document.getElementById(id);
+      
+      function toast(msg) {
+        const t = $("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        setTimeout(() => t.classList.remove("show"), 2600);
+      }
 
-  function renderTexts(){
-    $("langBtn").textContent = (lang==="ar") ? "English" : "العربية";
-    $("subtitle").textContent = (lang==="ar") ? "منصّة كيمياء تفاعلية (الرابع/الخامس/السادس العلمي)" : "Interactive Chemistry Platform (Grade 4/5/6)";
-    $("navTitle").textContent = (lang==="ar") ? "الأقسام" : "Sections";
-    $("navDesc").textContent = (lang==="ar") ? "اختر المرحلة، ثم اختر ما تريد: كتاب، ملزمة، حلول، أو وزاريات (للسادس فقط)، ثم استخدم الدردشة للشرح والحل." : "Pick a grade, then choose: Book, Notes, Solutions, or Wazari (G6). Use AI chat.";
-    const gName = (grade==="g4") ? (lang==="ar"?"الرابع العلمي":"Grade 4") : (grade==="g5") ? (lang==="ar"?"الخامس العلمي":"Grade 5") : (lang==="ar"?"السادس العلمي":"Grade 6");
-    $("kpiGrade").textContent = gName;
+      function download(filename, content) {
+        const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 200);
+      }
 
-    const titles = {
-      book: [lang==="ar"?"الكتاب":"Textbook", lang==="ar"?"افتح PDF وابنِ فهرس النص ثم اسأل مع مقتطفات من الصفحات.":"Open PDF, build index, ask with excerpts."],
-      notes:[lang==="ar"?"الملزمة":"Notes", lang==="ar"?"شرح تفصيلي + أمثلة + حلول خطوة بخطوة.":"Detailed notes + examples + step-by-step."],
-      solutions:[lang==="ar"?"حلول":"Solutions", lang==="ar"?"الأجوبة النموذجية للتمارين ونهاية الفصل.":"Model answers for exercises & end chapter."],
-      wazari:[lang==="ar"?"وزاريات":"Wazari", lang==="ar"?"للسادس فقط: 2015+ مع حلولها.":"Grade 6 only: 2015+ with solutions."],
-      chat:[lang==="ar"?"دردشة AI":"AI Chat", lang==="ar"?"ربط بالمفتاح أو Local Mode.":"Use key or Local mode."],
-      how:[lang==="ar"?"طريقة الاستخدام":"How to Use", lang==="ar"?"إرشادات سريعة لتشغيل كل شيء.":"Quick instructions."]
-    };
-    $("pageTitle").textContent = titles[page][0];
-    $("pageDesc").textContent = titles[page][1];
-    activateTabs();
-  }
+      function setLang(newLang) {
+        lang = newLang;
+        localStorage.setItem(LS.lang, lang);
+        document.documentElement.lang = lang;
+        document.documentElement.dir = (lang === "ar") ? "rtl" : "ltr";
+        renderTexts();
+      }
 
-  document.querySelectorAll("#gradeTabs .tab").forEach(b=>{
-    b.addEventListener("click", ()=>{
-      grade=b.dataset.grade; localStorage.setItem(LS.grade,grade);
-      if(grade!=="g6" && page==="wazari") page="book";
-      pdfDoc=null; $("pdfEmbed").removeAttribute("src"); $("pdfStatus").textContent=(lang==="ar")?"لم يتم تحميل PDF بعد.":"PDF not loaded.";
-      $("pdfName").textContent=""; $("pdfPages").textContent="";
-      renderTexts(); loadWazariUI(); loadNotesUI(); loadSolutionsUI();
-    });
-  });
-  document.querySelectorAll("#pageTabs .tab").forEach(b=>{
-    b.addEventListener("click", ()=>{
-      const p=b.dataset.page; if(p==="wazari" && grade!=="g6") return; page=p; renderTexts();
-    });
-  });
-  $("langBtn").addEventListener("click", ()=>setLang(lang==="ar"?"en":"ar"));
+      // تطبيع النص للبحث
+      function norm(s) {
+        return (s || "").toLowerCase()
+          .replace(/[\u064B-\u065F\u0670]/g, "") // إزالة التشكيل
+          .replace(/[^\p{L}\p{N}\s]+/gu, " ")    // إزالة الرموز
+          .replace(/\s+/g, " ")
+          .trim();
+      }
 
-  async function openPdf(){
-    const file=currentPdfFile();
-    $("pdfEmbed").setAttribute("src", file);
-    $("pdfName").textContent=file;
-    $("pdfStatus").textContent=(lang==="ar")?"يحاول تحميل PDF…":"Loading PDF…";
-    try{
-      pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.js";
-      const task=pdfjsLib.getDocument(file);
-      pdfDoc=await task.promise;
-      $("pdfStatus").textContent=(lang==="ar")?"تم تحميل PDF.":"PDF loaded.";
-      $("pdfPages").textContent=(lang==="ar")?("عدد الصفحات: "+pdfDoc.numPages):("Pages: "+pdfDoc.numPages);
-    }catch(e){
-      console.error(e);
-      $("pdfStatus").textContent=(lang==="ar")?"فشل تحميل PDF. تأكد من وجود الملف بجانب الصفحة وفتحها عبر رابط.":"Failed to load PDF. Put the file next to HTML and open via hosted URL.";
-      toast((lang==="ar")?"تعذر تحميل PDF":"PDF load failed");
-    }
-  }
+      // استخراج الكلمات المفتاحية
+      function tokens(s) {
+        const stop = new Set(["من", "الى", "على", "في", "عن", "مع", "هذا", "هذه", "ذلك", "تلك", "the", "and", "or", "to", "of", "in", "on", "a", "an"]);
+        return Array.from(new Set(norm(s).split(" ").filter(w => w.length > 1 && !stop.has(w)))).slice(0, 24);
+      }
 
-  function loadPdfIndexFromStorage(){ try{ const raw=localStorage.getItem(LS.pdfIndex); if(!raw) return null; const obj=JSON.parse(raw); if(obj && obj.file===currentPdfFile()) return obj; return null; }catch{return null;} }
-  function setIndexStatus(){
-    const idx=loadPdfIndexFromStorage();
-    if(idx && idx.pages && idx.pages.length){ $("indexStatus").textContent="Index: OK ("+idx.pages.length+" pages)"; pdfTextIndex=idx; }
-    else{ $("indexStatus").textContent=(lang==="ar")?"Index: غير جاهز":"Index: not ready"; pdfTextIndex=null; }
-  }
+      // تسجيل الصفحة حسب الكلمات
+      function scorePage(toks, text) {
+        const nt = norm(text);
+        let sc = 0;
+        for (const w of toks) {
+          if (nt.includes(w)) sc += 3;
+          if (w.length >= 5 && nt.includes(w.slice(0, 4))) sc += 1;
+        }
+        return sc;
+      }
 
-  async function buildIndex(){
-    if(!pdfDoc){ await openPdf(); if(!pdfDoc) return; }
-    const file=currentPdfFile();
-    $("indexStatus").textContent=(lang==="ar")?"Index: يبني…":"Index: building…";
-    toast((lang==="ar")?"يبني الفهرس…":"Building index…");
-    const pages=[];
-    for(let i=1;i<=pdfDoc.numPages;i++){
-      const pg=await pdfDoc.getPage(i);
-      const tc=await pg.getTextContent();
-      const strings=tc.items.map(it=>it.str).join(" ");
-      pages.push({n:i,text:strings});
-      if(i%10===0) $("indexStatus").textContent=(lang==="ar")?("Index: "+i+"/"+pdfDoc.numPages):("Index: "+i+"/"+pdfDoc.numPages);
-    }
-    const idx={file, builtAt:Date.now(), pages};
-    localStorage.setItem(LS.pdfIndex, JSON.stringify(idx));
-    setIndexStatus(); toast((lang==="ar")?"تم بناء الفهرس":"Index built");
-  }
-  function clearIndex(){ localStorage.removeItem(LS.pdfIndex); pdfTextIndex=null; setIndexStatus(); $("searchResults").style.display="none"; toast((lang==="ar")?"تم مسح الفهرس":"Index cleared"); }
+      function currentPdfFile() {
+        // إذا كان هناك ملف مرفوع، نعيد مساره
+        if (uploadedPdfBlobUrl) {
+          return uploadedPdfBlobUrl;
+        }
+        if (grade === "g4") return PDF_FILES.g4;
+        if (grade === "g5") return PDF_FILES.g5;
+        return PDF_FILES.g6;
+      }
 
-  function searchInIndex(q){
-    const idx=loadPdfIndexFromStorage();
-    if(!idx){ toast((lang==="ar")?"ابنِ الفهرس أولاً":"Build index first"); return; }
-    const toks=tokens(q);
-    const scored=idx.pages.map(p=>({n:p.n,text:p.text,s:scorePage(toks,p.text)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s).slice(0,6);
-    lastSearchSnips=scored.map(x=>{
-      const t=x.text||""; const nt=norm(t);
-      let pos=-1; for(const w of toks){ pos=nt.indexOf(w); if(pos!==-1) break; }
-      const start=Math.max(0,pos-220); const snip=t.slice(start,start+900);
-      return {page:x.n, snip};
-    });
-    const box=$("searchResults");
-    if(!scored.length){ box.style.display="block"; box.textContent=(lang==="ar")?"لا توجد نتائج.":"No results."; return; }
-    box.style.display="block";
-    box.innerHTML=(lang==="ar")?("<b>أفضل الصفحات:</b><br>"+lastSearchSnips.map(s=>`• صفحة ${s.page}: ${escapeHtml(s.snip)}…`).join("<br><br>"))
-                             :("<b>Top pages:</b><br>"+lastSearchSnips.map(s=>`• p${s.page}: ${escapeHtml(s.snip)}…`).join("<br><br>"));
-    try{ $("pdfEmbed").setAttribute("src", currentPdfFile()+"#page="+lastSearchSnips[0].page); }catch{}
-  }
+      function escapeHtml(str) {
+        return (str || "").replace(/[&<>"']/g, m => ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#039;"
+        }[m]));
+      }
 
-  $("openPdfBtn").addEventListener("click", openPdf);
-  $("buildIndexBtn").addEventListener("click", buildIndex);
-  $("clearIndexBtn").addEventListener("click", clearIndex);
-  $("searchBtn").addEventListener("click", ()=>searchInIndex($("searchBox").value));
-  $("searchBox").addEventListener("keydown", (e)=>{ if(e.key==="Enter") searchInIndex($("searchBox").value); });
+      // تحديث التبويبات النشطة
+      function activateTabs() {
+        document.querySelectorAll("#gradeTabs .tab").forEach(b => b.classList.toggle("active", b.dataset.grade === grade));
+        document.querySelectorAll("#pageTabs .tab").forEach(b => b.classList.toggle("active", b.dataset.page === page));
+        document.querySelectorAll(".section").forEach(s => s.classList.toggle("active", s.id === "sec-" + page));
+        // إخفاء/إظهار زر الوزاريات حسب المرحلة
+        $("pWaz").style.display = (grade === "g6") ? "" : "none";
+      }
 
-  // Notes storage
-  function loadNotesAll(){ try{return JSON.parse(localStorage.getItem(LS.notes)||"{}")}catch{return {}} }
-  function saveNotesAll(o){ localStorage.setItem(LS.notes, JSON.stringify(o)); }
-  function keyNotes(){ return grade+"::"+$("notesTopic").value; }
-  function loadNotesUI(){ const all=loadNotesAll(); const k=keyNotes(); $("notesArea").value=all[k]||""; $("notesSaved").textContent=all[k]?((lang==="ar")?"تم التحميل":"Loaded"):"—"; }
-  $("notesTopic").addEventListener("change", loadNotesUI);
-  $("saveNotesBtn").addEventListener("click", ()=>{ const all=loadNotesAll(); all[keyNotes()]=$("notesArea").value; saveNotesAll(all); $("notesSaved").textContent=(lang==="ar")?("تم الحفظ: "+new Date().toLocaleString()):("Saved: "+new Date().toLocaleString()); toast((lang==="ar")?"تم حفظ الملزمة":"Notes saved"); });
-  $("exportNotesBtn").addEventListener("click", ()=>{ const all=loadNotesAll(); const payload={grade, exportedAt:Date.now(), data:Object.fromEntries(Object.entries(all).filter(([k])=>k.startsWith(grade+"::")))}; download("mulazama_"+grade+".txt", JSON.stringify(payload,null,2)); });
-  $("importNotesBtn").addEventListener("click", ()=>$("importNotesFile").click());
-  $("importNotesFile").addEventListener("change", async ()=>{ const f=$("importNotesFile").files[0]; if(!f) return; const text=await f.text(); try{ const obj=JSON.parse(text); const all=loadNotesAll(); for(const [k,v] of Object.entries(obj.data||{})) all[k]=v; saveNotesAll(all); loadNotesUI(); toast((lang==="ar")?"تم الاستيراد":"Imported"); }catch{ toast((lang==="ar")?"ملف غير صالح":"Invalid file"); } });
+      function renderTexts() {
+        $("langBtn").textContent = (lang === "ar") ? "English" : "العربية";
+        $("subtitle").textContent = (lang === "ar") ? "منصّة كيمياء تفاعلية (الرابع/الخامس/السادس العلمي)" : "Interactive Chemistry Platform (Grade 4/5/6)";
+        $("navTitle").textContent = (lang === "ar") ? "الأقسام" : "Sections";
+        $("navDesc").textContent = (lang === "ar") ? "اختر المرحلة، ثم اختر ما تريد: كتاب، ملزمة، حلول، أو وزاريات (للسادس فقط)، ثم استخدم الدردشة للشرح والحل." : "Pick a grade, then choose: Book, Notes, Solutions, or Wazari (G6). Use AI chat.";
+        const gName = (grade === "g4") ? (lang === "ar" ? "الرابع العلمي" : "Grade 4") : (grade === "g5") ? (lang === "ar" ? "الخامس العلمي" : "Grade 5") : (lang === "ar" ? "السادس العلمي" : "Grade 6");
+        $("kpiGrade").textContent = gName;
 
-  // Solutions storage
-  function loadSolAll(){ try{return JSON.parse(localStorage.getItem(LS.solutions)||"{}")}catch{return {}} }
-  function saveSolAll(o){ localStorage.setItem(LS.solutions, JSON.stringify(o)); }
-  function solKey(){ return grade+"::"+$("solChapter").value; }
-  function loadSolutionsUI(){ const all=loadSolAll(); $("solArea").value=all[solKey()]||""; $("solSaved").textContent=all[solKey()]?((lang==="ar")?"تم التحميل":"Loaded"):"—"; }
-  $("solChapter").addEventListener("change", loadSolutionsUI);
-  $("saveSolBtn").addEventListener("click", ()=>{ const all=loadSolAll(); all[solKey()]=$("solArea").value; saveSolAll(all); $("solSaved").textContent=(lang==="ar")?("تم الحفظ: "+new Date().toLocaleString()):("Saved: "+new Date().toLocaleString()); toast((lang==="ar")?"تم حفظ الحلول":"Saved"); });
-  $("exportSolBtn").addEventListener("click", ()=>{ const all=loadSolAll(); const payload={grade, exportedAt:Date.now(), data:Object.fromEntries(Object.entries(all).filter(([k])=>k.startsWith(grade+"::")))}; download("solutions_"+grade+".txt", JSON.stringify(payload,null,2)); });
+        const titles = {
+          book: [lang === "ar" ? "الكتاب" : "Textbook", lang === "ar" ? "افتح PDF وابنِ فهرس النص ثم اسأل مع مقتطفات من الصفحات." : "Open PDF, build index, ask with excerpts."],
+          notes: [lang === "ar" ? "الملزمة" : "Notes", lang === "ar" ? "شرح تفصيلي + أمثلة + حلول خطوة بخطوة." : "Detailed notes + examples + step-by-step."],
+          solutions: [lang === "ar" ? "حلول" : "Solutions", lang === "ar" ? "الأجوبة النموذجية للتمارين ونهاية الفصل." : "Model answers for exercises & end chapter."],
+          wazari: [lang === "ar" ? "وزاريات" : "Wazari", lang === "ar" ? "للسادس فقط: 2015+ مع حلولها." : "Grade 6 only: 2015+ with solutions."],
+          chat: [lang === "ar" ? "دردشة AI" : "AI Chat", lang === "ar" ? "ربط بالمفتاح أو Local Mode." : "Use key or Local mode."],
+          how: [lang === "ar" ? "طريقة الاستخدام" : "How to Use", lang === "ar" ? "إرشادات سريعة لتشغيل كل شيء." : "Quick instructions."]
+        };
+        $("pageTitle").textContent = titles[page][0];
+        $("pageDesc").textContent = titles[page][1];
+        activateTabs();
+      }
 
-  // Wazari storage
-  function loadWz(){ try{return JSON.parse(localStorage.getItem(LS.wazari)||"{}")}catch{return {}} }
-  function saveWz(o){ localStorage.setItem(LS.wazari, JSON.stringify(o)); }
-  function ensureWz(){ const o=loadWz(); if(!o.years){ o.years={}; for(let y=2015;y<=new Date().getFullYear();y++) o.years[String(y)]=""; saveWz(o);} return o; }
-  function loadWazariUI(){
-    const o=ensureWz(); const sel=$("wzYear"); sel.innerHTML="";
-    Object.keys(o.years).sort((a,b)=>Number(b)-Number(a)).forEach(y=>{ const op=document.createElement("option"); op.value=y; op.textContent=y; sel.appendChild(op); });
-    if(!sel.value) sel.value=String(new Date().getFullYear());
-    $("wzArea").value=o.years[sel.value]||""; $("wzSaved").textContent="—";
-  }
-  $("wzYear").addEventListener("change", ()=>{ const o=ensureWz(); $("wzArea").value=o.years[$("wzYear").value]||""; });
-  $("wzSave").addEventListener("click", ()=>{ const o=ensureWz(); o.years[$("wzYear").value]=$("wzArea").value; saveWz(o); $("wzSaved").textContent=(lang==="ar")?("تم الحفظ: "+new Date().toLocaleString()):("Saved: "+new Date().toLocaleString()); toast((lang==="ar")?"تم":"Saved"); });
-  $("wzNewYear").addEventListener("click", ()=>{ const y=prompt(lang==="ar"?"اكتب السنة":"Enter year"); if(!y) return; const o=ensureWz(); o.years[String(y)]=o.years[String(y)]||""; saveWz(o); loadWazariUI(); });
-  $("wzDeleteYear").addEventListener("click", ()=>{ const y=$("wzYear").value; if(!confirm(((lang==="ar")?"حذف ":"Delete ")+y+"?")) return; const o=ensureWz(); delete o.years[y]; saveWz(o); loadWazariUI(); });
-  $("wzExport").addEventListener("click", ()=>{ const o=ensureWz(); download("wazari_g6.json", JSON.stringify(o,null,2)); });
-  $("wzImport").addEventListener("click", ()=>$("wzFile").click());
-  $("wzFile").addEventListener("change", async ()=>{ const f=$("wzFile").files[0]; if(!f) return; const text=await f.text(); try{ const obj=JSON.parse(text); saveWz(obj); loadWazariUI(); toast((lang==="ar")?"تم الاستيراد":"Imported"); }catch{ toast((lang==="ar")?"ملف غير صالح":"Invalid"); } });
+      // دالة للتحقق من وجود ملف PDF (للمسار العادي)
+      async function checkPdfExists(url) {
+        // إذا كان Blob URL، نعتبره موجوداً
+        if (url && url.startsWith('blob:')) return true;
+        try {
+          const response = await fetch(url, { method: 'HEAD', cache: 'no-cache' });
+          return response.ok;
+        } catch {
+          return false;
+        }
+      }
 
-  // AI + Chat
-  function loadAI(){ try{return JSON.parse(localStorage.getItem(LS.ai)||"{}")}catch{return {}} }
-  function saveAIObj(o){ localStorage.setItem(LS.ai, JSON.stringify(o)); }
-  function syncAIUI(){ const o=loadAI(); $("provider").value=o.provider||"none"; $("apiKey").value=o.apiKey||""; $("proxyUrl").value=o.proxyUrl||""; $("aiSaved").textContent=o.provider?((lang==="ar")?"محفوظ":"Saved"):"—"; }
-  $("saveAI").addEventListener("click", ()=>{ const o={provider:$("provider").value, apiKey:$("apiKey").value.trim(), proxyUrl:$("proxyUrl").value.trim()}; saveAIObj(o); $("aiSaved").textContent=(lang==="ar")?("تم الحفظ: "+new Date().toLocaleString()):("Saved: "+new Date().toLocaleString()); toast((lang==="ar")?"تم حفظ الإعدادات":"Saved"); });
+      // دالة مخصصة لفتح PDF من المسار (قد يكون Blob أو مساراً عادياً)
+      async function openPdfFromSource(src) {
+        $("pdfEmbed").setAttribute("src", src);
+        $("pdfName").textContent = typeof src === 'string' && src.startsWith('blob:') ? 'ملف مرفوع' : src;
+        $("pdfStatus").textContent = (lang === "ar") ? "يحاول تحميل PDF…" : "Loading PDF…";
+        try {
+          if (!window.pdfjsLib) throw new Error("pdf.js لم يتم تحميله");
+          pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.js";
+          const task = pdfjsLib.getDocument(src);
+          pdfDoc = await task.promise;
+          $("pdfStatus").textContent = (lang === "ar") ? "تم تحميل PDF." : "PDF loaded.";
+          $("pdfPages").textContent = (lang === "ar") ? ("عدد الصفحات: " + pdfDoc.numPages) : ("Pages: " + pdfDoc.numPages);
+          toast((lang === "ar") ? "تم تحميل PDF بنجاح" : "PDF loaded");
+          // إظهار زر إلغاء الملف المرفوع
+          if (uploadedPdfBlobUrl) {
+            $("resetPdfBtn").style.display = 'inline-flex';
+          } else {
+            $("resetPdfBtn").style.display = 'none';
+          }
+        } catch (e) {
+          console.error(e);
+          $("pdfStatus").textContent = (lang === "ar") ?
+            "فشل تحميل PDF. تأكد من صحة الملف وأنك تفتح الصفحة عبر خادم محلي." :
+            "Failed to load PDF. Ensure file is valid and you're using a local server.";
+          toast((lang === "ar") ? "تعذر تحميل PDF" : "PDF load failed");
+        }
+      }
 
-  function addMsg(role,text){
-    const div=document.createElement("div"); div.className="msg "+(role==="me"?"me":"ai");
-    const b=document.createElement("div"); b.className="bubble";
-    const tag=document.createElement("div"); tag.className="tag"; tag.textContent=(role==="me")?((lang==="ar")?"أنت":"You"):((lang==="ar")?"الذكاء":"AI");
-    b.appendChild(tag); b.appendChild(document.createTextNode(text));
-    div.appendChild(b); $("msgs").appendChild(div); $("msgs").scrollTop=$("msgs").scrollHeight;
-  }
-  function download(name, content){
-    const blob=new Blob([content],{type:"text/plain;charset=utf-8"});
-    const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(()=>URL.revokeObjectURL(a.href), 1200);
-  }
-  function exportChat(){
-    const lines=[]; document.querySelectorAll("#msgs .msg").forEach(m=>{
-      const isMe=m.classList.contains("me");
-      const txt=m.querySelector(".bubble").innerText.replace(/^(أنت|You)\n/,"").replace(/^(الذكاء|AI)\n/,"");
-      lines.push((isMe?"ME: ":"AI: ")+txt);
-    });
-    download("chat.txt", lines.join("\n\n"));
-  }
-  $("exportChat").addEventListener("click", exportChat);
-  $("clearChat").addEventListener("click", ()=>{ $("msgs").innerHTML=""; toast((lang==="ar")?"تم مسح":"Cleared"); });
+      // تعديل دالة openPdf للتحقق من وجود الملف أولاً
+      async function openPdf() {
+        const file = currentPdfFile();
+        // إذا كان الملف مرفوعاً، نفتحه مباشرة
+        if (uploadedPdfBlobUrl) {
+          openPdfFromSource(uploadedPdfBlobUrl);
+          return;
+        }
+        const exists = await checkPdfExists(file);
+        if (!exists) {
+          $("pdfStatus").textContent = (lang === "ar") ?
+            `⚠️ الملف ${file} غير موجود. يمكنك رفعه يدوياً من جهازك.` :
+            `⚠️ File ${file} not found. You can upload it manually.`;
+          $("pdfEmbed").removeAttribute("src");
+          toast((lang === "ar") ? "ملف PDF غير موجود" : "PDF file not found");
+          return;
+        }
+        openPdfFromSource(file);
+      }
 
-  function buildLocalAssistAnswer(question){
-    const cite = lastSearchSnips.length ? ("\n\n"+(lang==="ar"?"مقتطفات من الكتاب:\n":"Book excerpts:\n")+lastSearchSnips.map(s=>(lang==="ar"?`[صفحة ${s.page}] `:`[p${s.page}] `)+s.snip).join("\n\n")) : "";
-    const header=(lang==="ar")?"سأساعدك بدون API بخطوات الحل:\n":"No-API structured help:\n";
-    const plan=(lang==="ar")?"1) المطلوب\n2) المعطيات\n3) القانون ولماذا\n4) التعويض\n5) الحساب خطوة بخطوة\n6) النتيجة + الوحدة\n7) خطأ شائع\n"
-                           :"1) Asked\n2) Given\n3) Formula (why)\n4) Substitute\n5) Steps\n6) Final + units\n7) Common mistake\n";
-    return header+plan+cite;
-  }
-  function makeChemSystemPrompt(){
-    const g=(grade==="g4")?"Grade 4 scientific chemistry":(grade==="g5")?"Grade 5 scientific chemistry":"Grade 6 scientific chemistry (Iraq)";
-    const refs=`Primary references: ${currentPdfFile()} + teacher_guide.pdf (secondary).`;
-    const style=(lang==="ar")?"اكتب شرحاً واضحاً لعمر 16+، مع أمثلة من الحياة اليومية. للمسائل الحسابية: القانون ثم التعويض ثم خطوات الحساب ثم النتيجة مع الوحدة."
-                             :"Explain clearly for 16+, everyday examples. For calculations: formula→substitution→steps→final with units.";
-    const cite=lastSearchSnips.length?("\nUse these excerpts and cite pages:\n"+lastSearchSnips.map(s=>`[p${s.page}] ${s.snip}`).join("\n\n"))
-                                    :"\nIf no excerpts, ask the student to search the PDF and add excerpts first.";
-    return `${g}\n${refs}\n${style}\n${cite}`;
-  }
-  function buildPayload(provider, question){ return {provider, apiKey:$("apiKey").value.trim(), grade, lang, system:makeChemSystemPrompt(), user:question}; }
+      // رفع ملف PDF من الجهاز
+      function setupFileUpload() {
+        const uploadBtn = $("uploadPdfBtn");
+        const fileInput = $("pdfFileInput");
+        const resetBtn = $("resetPdfBtn");
+        const uploadStatus = $("uploadStatus");
 
-  async function callAI(question){
-    const cfg=loadAI(); const provider=cfg.provider||"none";
-    if(provider==="none" || !cfg.apiKey) return buildLocalAssistAnswer(question);
+        uploadBtn.addEventListener("click", () => {
+          fileInput.click();
+        });
 
-    if(cfg.proxyUrl){
-      const res=await fetch(cfg.proxyUrl,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(buildPayload(provider,question))});
-      if(!res.ok) throw new Error("Proxy HTTP "+res.status);
-      const data=await res.json();
-      return data.text || JSON.stringify(data);
-    }
+        fileInput.addEventListener("change", (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
 
-    // Direct calls may fail due to CORS (proxy recommended)
-    if(provider==="openai"){
-      const res=await fetch("https://api.openai.com/v1/chat/completions",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+cfg.apiKey},
-        body:JSON.stringify({model:"gpt-4.1-mini",messages:[{role:"system",content:makeChemSystemPrompt()},{role:"user",content:question}],temperature:0.3})});
-      if(!res.ok) throw new Error("OpenAI HTTP "+res.status);
-      const j=await res.json();
-      return j.choices?.[0]?.message?.content || "(no text)";
-    }
-    throw new Error("Direct call blocked غالباً. استخدم Proxy URL.");
-  }
+          // التحقق من أن الملف PDF
+          if (file.type !== 'application/pdf') {
+            toast((lang === "ar") ? "الرجاء اختيار ملف PDF صالح" : "Please select a valid PDF file");
+            return;
+          }
 
-  $("insertBookCite").addEventListener("click", ()=>{
-    if(!lastSearchSnips.length){ toast((lang==="ar")?"ابحث داخل الكتاب أولاً":"Search first"); return; }
-    const cite=lastSearchSnips.map(s=>(lang==="ar"?`[صفحة ${s.page}] `:`[p${s.page}] `)+s.snip).join("\n\n");
-    $("q").value = ($("q").value?($("q").value+"\n\n"):"") + cite;
-    toast((lang==="ar")?"تمت الإضافة":"Added");
-  });
+          // إنشاء Blob URL
+          if (uploadedPdfBlobUrl) {
+            URL.revokeObjectURL(uploadedPdfBlobUrl);
+          }
+          uploadedPdfBlobUrl = URL.createObjectURL(file);
+          
+          // تحديث الواجهة
+          uploadStatus.textContent = (lang === "ar") ? `✅ تم رفع: ${file.name}` : `✅ Uploaded: ${file.name}`;
+          toast((lang === "ar") ? "تم رفع الملف بنجاح" : "File uploaded successfully");
+          
+          // فتح PDF
+          openPdfFromSource(uploadedPdfBlobUrl);
+          
+          // إظهار زر الإلغاء
+          resetBtn.style.display = 'inline-flex';
+        });
 
-  $("testAI").addEventListener("click", async ()=>{
-    try{ const ans=await callAI(lang==="ar"?"اختبار: اشرح مفهوم المول":"Test: explain mole"); addMsg("ai", ans); toast((lang==="ar")?"تم":"OK"); }
-    catch(e){ console.error(e); addMsg("ai", (lang==="ar"?"فشل الاتصال. استخدم Proxy.\n":"Failed. Use proxy.\n")+e.message); toast((lang==="ar")?"فشل":"Failed"); }
-  });
+        resetBtn.addEventListener("click", () => {
+          if (uploadedPdfBlobUrl) {
+            URL.revokeObjectURL(uploadedPdfBlobUrl);
+            uploadedPdfBlobUrl = null;
+          }
+          fileInput.value = '';
+          uploadStatus.textContent = '';
+          resetBtn.style.display = 'none';
+          $("pdfEmbed").removeAttribute("src");
+          $("pdfName").textContent = '';
+          $("pdfPages").textContent = '';
+          $("pdfStatus").textContent = (lang === "ar") ? "تم إلغاء الملف المرفوع." : "Uploaded file cleared.";
+          pdfDoc = null;
+          setIndexStatus();
+        });
 
-  $("send").addEventListener("click", async ()=>{
-    const question=$("q").value.trim(); if(!question) return;
-    $("q").value=""; addMsg("me", question); addMsg("ai", (lang==="ar")?"…":"…");
-    const last=$("msgs").lastElementChild;
-    try{ const ans=await callAI(question); last.querySelector(".bubble").lastChild.nodeValue=ans; }
-    catch(e){ last.querySelector(".bubble").lastChild.nodeValue=(lang==="ar"?"تعذر جلب الإجابة. استخدم Proxy.\n\n":"Failed. Use proxy.\n\n")+e.message; }
-  });
+        // سحب وإفلات
+        const uploadArea = $("uploadArea");
+        uploadArea.addEventListener("dragover", (e) => {
+          e.preventDefault();
+          uploadArea.classList.add("drag-over");
+        });
+        uploadArea.addEventListener("dragleave", () => {
+          uploadArea.classList.remove("drag-over");
+        });
+        uploadArea.addEventListener("drop", (e) => {
+          e.preventDefault();
+          uploadArea.classList.remove("drag-over");
+          const files = e.dataTransfer.files;
+          if (files.length > 0 && files[0].type === 'application/pdf') {
+            fileInput.files = files;
+            // trigger change event
+            const event = new Event('change', { bubbles: true });
+            fileInput.dispatchEvent(event);
+          } else {
+            toast((lang === "ar") ? "الرجاء إفلات ملف PDF فقط" : "Please drop a PDF file only");
+          }
+        });
+      }
 
-  $("aiGenerateNotesBtn").addEventListener("click", async ()=>{
-    const topic=$("notesTopic").value;
-    const prompt=(lang==="ar")?`اكتب شرحاً تفصيلياً للـ ${topic} لمرحلة ${grade} مع أمثلة حياتية. للمسائل: القانون ثم التعويض ثم الحساب. أضف 6 أسئلة تدريبية.`:
-                             `Write detailed notes for ${topic} for ${grade}, everyday examples, formula→substitute→steps. Add 6 practice questions.`;
-    try{ const ans=await callAI(prompt); $("notesArea").value = ($("notesArea").value?($("notesArea").value+"\n\n"):"")+ans; toast((lang==="ar")?"تم":"Done"); }catch{ toast((lang==="ar")?"فشل":"Failed"); }
-  });
+      function loadPdfIndexFromStorage() {
+        try {
+          const raw = localStorage.getItem(LS.pdfIndex);
+          if (!raw) return null;
+          const obj = JSON.parse(raw);
+          // يجب أن نتحقق من أن الفهرس يتطابق مع الملف الحالي، لكن مع الملف المرفوع يصعب.
+          // سنعتمد على أن المستخدم سيبني الفهرس بعد الرفع.
+          if (obj && obj.file === currentPdfFile()) return obj;
+          return null;
+        } catch {
+          return null;
+        }
+      }
 
-  $("aiGenerateSolBtn").addEventListener("click", async ()=>{
-    const ch=$("solChapter").value;
-    const prompt=(lang==="ar")?`اكتب حلولاً نموذجية لـ ${ch} لمرحلة ${grade}: المطلوب/المعطيات/القانون/التعويض/الحساب/النتيجة+الوحدة.`:
-                             `Write model solutions for ${ch} in ${grade}: asked/given/formula/substitute/steps/final+units.`;
-    try{ const ans=await callAI(prompt); $("solArea").value = ($("solArea").value?($("solArea").value+"\n\n"):"")+ans; toast((lang==="ar")?"تم":"Done"); }catch{ toast((lang==="ar")?"فشل":"Failed"); }
-  });
+      function setIndexStatus() {
+        const idx = loadPdfIndexFromStorage();
+        if (idx && idx.pages && idx.pages.length) {
+          $("indexStatus").textContent = "Index: OK (" + idx.pages.length + " pages)";
+          pdfTextIndex = idx;
+        } else {
+          $("indexStatus").textContent = (lang === "ar") ? "Index: غير جاهز" : "Index: not ready";
+          pdfTextIndex = null;
+        }
+      }
 
-  $("aiWzSolve").addEventListener("click", async ()=>{
-    if(grade!=="g6"){ toast((lang==="ar")?"للسادس فقط":"G6 only"); return; }
-    const y=$("wzYear").value;
-    const prompt=(lang==="ar")?`حلّل أسئلة وزاري سنة ${y} واكتب حلول نموذجية خطوة بخطوة وصنّفها حسب الموضوع.`:
-                             `For Wazari ${y}, write step-by-step model solutions and tag by topic.`;
-    try{ const ans=await callAI(prompt); $("wzArea").value = ($("wzArea").value?($("wzArea").value+"\n\n"):"")+ans; toast((lang==="ar")?"تم":"Done"); }catch{ toast((lang==="ar")?"فشل":"Failed"); }
-  });
+      async function buildIndex() {
+        if (!pdfDoc) {
+          await openPdf();
+          if (!pdfDoc) return;
+        }
+        const file = currentPdfFile();
+        $("indexStatus").textContent = (lang === "ar") ? "Index: يبني…" : "Index: building…";
+        toast((lang === "ar") ? "يبني الفهرس…" : "Building index…");
+        const pages = [];
+        for (let i = 1; i <= pdfDoc.numPages; i++) {
+          const pg = await pdfDoc.getPage(i);
+          const tc = await pg.getTextContent();
+          const strings = tc.items.map(it => it.str).join(" ");
+          pages.push({ n: i, text: strings });
+          if (i % 10 === 0) {
+            $("indexStatus").textContent = (lang === "ar") ? ("Index: " + i + "/" + pdfDoc.numPages) : ("Index: " + i + "/" + pdfDoc.numPages);
+          }
+        }
+        const idx = { file, builtAt: Date.now(), pages };
+        localStorage.setItem(LS.pdfIndex, JSON.stringify(idx));
+        setIndexStatus();
+        toast((lang === "ar") ? "تم بناء الفهرس" : "Index built");
+      }
 
-  function init(){
-    document.documentElement.lang=lang; document.documentElement.dir=(lang==="ar")?"rtl":"ltr";
-    if(grade!=="g6" && page==="wazari") page="book";
-    renderTexts(); setIndexStatus(); loadNotesUI(); loadSolutionsUI(); loadWazariUI(); syncAIUI();
-    addMsg("ai", (lang==="ar")?"مرحباً 👋\nاختر المرحلة، افتح الكتاب، ابنِ الفهرس، ثم اسألني. إذا ما عندك مفتاح، وضع Local يساعدك بخطوات الحل."
-                             :"Hi 👋\nPick a grade, open PDF, build index, then ask. Without a key, Local mode still guides you.");
-  }
-  init();
+      function clearIndex() {
+        localStorage.removeItem(LS.pdfIndex);
+        pdfTextIndex = null;
+        setIndexStatus();
+        $("searchResults").style.display = "none";
+        toast((lang === "ar") ? "تم مسح الفهرس" : "Index cleared");
+      }
+
+      function searchInIndex(q) {
+        const idx = loadPdfIndexFromStorage();
+        if (!idx) {
+          toast((lang === "ar") ? "ابنِ الفهرس أولاً" : "Build index first");
+          return;
+        }
+        const toks = tokens(q);
+        const scored = idx.pages.map(p => ({ n: p.n, text: p.text, s: scorePage(toks, p.text) })).filter(x => x.s > 0).sort((a, b) => b.s - a.s).slice(0, 6);
+        lastSearchSnips = scored.map(x => {
+          const t = x.text || "";
+          const nt = norm(t);
+          let pos = -1;
+          for (const w of toks) {
+            pos = nt.indexOf(w);
+            if (pos !== -1) break;
+          }
+          const start = Math.max(0, pos - 220);
+          const snip = t.slice(start, start + 900);
+          return { page: x.n, snip };
+        });
+        const box = $("searchResults");
+        if (!scored.length) {
+          box.style.display = "block";
+          box.textContent = (lang === "ar") ? "لا توجد نتائج." : "No results.";
+          return;
+        }
+        box.style.display = "block";
+        box.innerHTML = (lang === "ar") ?
+          ("<b>أفضل الصفحات:</b><br>" + lastSearchSnips.map(s => `• صفحة ${s.page}: ${escapeHtml(s.snip)}…`).join("<br><br>")) :
+          ("<b>Top pages:</b><br>" + lastSearchSnips.map(s => `• p${s.page}: ${escapeHtml(s.snip)}…`).join("<br><br>"));
+        // عرض أول نتيجة في الـ PDF
+        try {
+          $("pdfEmbed").setAttribute("src", currentPdfFile() + "#page=" + lastSearchSnips[0].page);
+        } catch {}
+      }
+
+      // --- Notes storage ---
+      function loadNotesAll() {
+        try { return JSON.parse(localStorage.getItem(LS.notes) || "{}"); } catch { return {}; }
+      }
+      function saveNotesAll(o) { localStorage.setItem(LS.notes, JSON.stringify(o)); }
+      function keyNotes() { return grade + "::" + $("notesTopic").value; }
+      function loadNotesUI() {
+        const all = loadNotesAll();
+        const k = keyNotes();
+        $("notesArea").value = all[k] || "";
+        $("notesSaved").textContent = all[k] ? ((lang === "ar") ? "تم التحميل" : "Loaded") : "—";
+      }
+
+      // --- Solutions storage ---
+      function loadSolAll() {
+        try { return JSON.parse(localStorage.getItem(LS.solutions) || "{}"); } catch { return {}; }
+      }
+      function saveSolAll(o) { localStorage.setItem(LS.solutions, JSON.stringify(o)); }
+      function solKey() { return grade + "::" + $("solChapter").value; }
+      function loadSolutionsUI() {
+        const all = loadSolAll();
+        $("solArea").value = all[solKey()] || "";
+        $("solSaved").textContent = all[solKey()] ? ((lang === "ar") ? "تم التحميل" : "Loaded") : "—";
+      }
+
+      // --- Wazari storage ---
+      function loadWz() {
+        try { return JSON.parse(localStorage.getItem(LS.wazari) || "{}"); } catch { return {}; }
+      }
+      function saveWz(o) { localStorage.setItem(LS.wazari, JSON.stringify(o)); }
+      function ensureWz() {
+        const o = loadWz();
+        if (!o.years) {
+          o.years = {};
+          const currentYear = new Date().getFullYear();
+          for (let y = 2015; y <= currentYear; y++) o.years[String(y)] = "";
+          saveWz(o);
+        }
+        return o;
+      }
+      function loadWazariUI() {
+        const o = ensureWz();
+        const sel = $("wzYear");
+        sel.innerHTML = "";
+        Object.keys(o.years).sort((a, b) => Number(b) - Number(a)).forEach(y => {
+          const op = document.createElement("option");
+          op.value = y;
+          op.textContent = y;
+          sel.appendChild(op);
+        });
+        if (!sel.value) sel.value = String(new Date().getFullYear());
+        $("wzArea").value = o.years[sel.value] || "";
+        $("wzSaved").textContent = "—";
+      }
+
+      // --- AI و Chat ---
+      function loadAI() {
+        try { return JSON.parse(localStorage.getItem(LS.ai) || "{}"); } catch { return {}; }
+      }
+      function saveAIObj(o) { localStorage.setItem(LS.ai, JSON.stringify(o)); }
+      function syncAIUI() {
+        const o = loadAI();
+        $("provider").value = o.provider || "none";
+        $("apiKey").value = o.apiKey || "";
+        $("proxyUrl").value = o.proxyUrl || "";
+        $("aiSaved").textContent = o.provider ? ((lang === "ar") ? "محفوظ" : "Saved") : "—";
+      }
+
+      function addMsg(role, text) {
+        const msgsDiv = $("msgs");
+        const div = document.createElement("div");
+        div.className = "msg " + (role === "me" ? "me" : "ai");
+        const b = document.createElement("div");
+        b.className = "bubble";
+        const tag = document.createElement("div");
+        tag.className = "tag";
+        tag.textContent = (role === "me") ? ((lang === "ar") ? "أنت" : "You") : ((lang === "ar") ? "الذكاء" : "AI");
+        b.appendChild(tag);
+        b.appendChild(document.createTextNode(text));
+        div.appendChild(b);
+        msgsDiv.appendChild(div);
+        msgsDiv.scrollTop = msgsDiv.scrollHeight;
+      }
+
+      function buildLocalAssistAnswer(question) {
+        const cite = lastSearchSnips.length ? ("\n\n" + (lang === "ar" ? "مقتطفات من الكتاب:\n" : "Book excerpts:\n") + lastSearchSnips.map(s => (lang === "ar" ? `[صفحة ${s.page}] ` : `[p${s.page}] `) + s.snip).join("\n\n")) : "";
+        const header = (lang === "ar") ? "سأساعدك بدون API بخطوات الحل:\n" : "No-API structured help:\n";
+        const plan = (lang === "ar") ?
+          "1) المطلوب\n2) المعطيات\n3) القانون ولماذا\n4) التعويض\n5) الحساب خطوة بخطوة\n6) النتيجة + الوحدة\n7) خطأ شائع\n" :
+          "1) Asked\n2) Given\n3) Formula (why)\n4) Substitute\n5) Steps\n6) Final + units\n7) Common mistake\n";
+        return header + plan + cite;
+      }
+
+      function makeChemSystemPrompt() {
+        const g = (grade === "g4") ? "Grade 4 scientific chemistry" : (grade === "g5") ? "Grade 5 scientific chemistry" : "Grade 6 scientific chemistry (Iraq)";
+        const refs = `Primary references: ${currentPdfFile()} + teacher_guide.pdf (secondary).`;
+        const style = (lang === "ar") ?
+          "اكتب شرحاً واضحاً لعمر 16+، مع أمثلة من الحياة اليومية. للمسائل الحسابية: القانون ثم التعويض ثم خطوات الحساب ثم النتيجة مع الوحدة." :
+          "Explain clearly for 16+, everyday examples. For calculations: formula→substitution→steps→final with units.";
+        const cite = lastSearchSnips.length ?
+          ("\nUse these excerpts and cite pages:\n" + lastSearchSnips.map(s => `[p${s.page}] ${s.snip}`).join("\n\n")) :
+          "\nIf no excerpts, ask the student to search the PDF and add excerpts first.";
+        return `${g}\n${refs}\n${style}\n${cite}`;
+      }
+
+      function buildPayload(provider, question) {
+        return { provider, apiKey: $("apiKey").value.trim(), grade, lang, system: makeChemSystemPrompt(), user: question };
+      }
+
+      async function callAI(question) {
+        const cfg = loadAI();
+        const provider = cfg.provider || "none";
+        if (provider === "none" || !cfg.apiKey) {
+          return buildLocalAssistAnswer(question);
+        }
+        // إذا كان هناك proxy
+        if (cfg.proxyUrl) {
+          try {
+            const res = await fetch(cfg.proxyUrl, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(buildPayload(provider, question))
+            });
+            if (!res.ok) throw new Error("Proxy HTTP " + res.status);
+            const data = await res.json();
+            return data.text || JSON.stringify(data);
+          } catch (e) {
+            console.error(e);
+            return (lang === "ar" ? "فشل الاتصال بالوكيل، استخدم النظام المحلي.\n" : "Proxy failed, using local.\n") + buildLocalAssistAnswer(question);
+          }
+        }
+        // محاولة مباشرة (غالبًا ستفشل بسبب CORS)
+        try {
+          if (provider === "openai") {
+            const res = await fetch("https://api.openai.com/v1/chat/completions", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + cfg.apiKey
+              },
+              body: JSON.stringify({
+                model: "gpt-4.1-mini",
+                messages: [
+                  { role: "system", content: makeChemSystemPrompt() },
+                  { role: "user", content: question }
+                ],
+                temperature: 0.3
+              })
+            });
+            if (!res.ok) throw new Error("OpenAI HTTP " + res.status);
+            const j = await res.json();
+            return j.choices?.[0]?.message?.content || "(no text)";
+          }
+          throw new Error("Direct call blocked غالباً. استخدم Proxy URL.");
+        } catch (e) {
+          return (lang === "ar" ? "فشل الاتصال المباشر، استخدم Proxy أو النظام المحلي.\n" : "Direct call failed, use proxy or local.\n") + buildLocalAssistAnswer(question);
+        }
+      }
+
+      // --- تهيئة الأحداث ---
+      document.querySelectorAll("#gradeTabs .tab").forEach(b => {
+        b.addEventListener("click", () => {
+          grade = b.dataset.grade;
+          localStorage.setItem(LS.grade, grade);
+          if (grade !== "g6" && page === "wazari") page = "book";
+          pdfDoc = null;
+          // لا نغير مصدر PDF إذا كان هناك ملف مرفوع
+          if (!uploadedPdfBlobUrl) {
+            $("pdfEmbed").removeAttribute("src");
+          }
+          $("pdfStatus").textContent = (lang === "ar") ? "لم يتم تحميل PDF بعد." : "PDF not loaded.";
+          $("pdfName").textContent = uploadedPdfBlobUrl ? 'ملف مرفوع' : '';
+          $("pdfPages").textContent = "";
+          renderTexts();
+          loadNotesUI();
+          loadSolutionsUI();
+          loadWazariUI();
+        });
+      });
+
+      document.querySelectorAll("#pageTabs .tab").forEach(b => {
+        b.addEventListener("click", () => {
+          const p = b.dataset.page;
+          if (p === "wazari" && grade !== "g6") return;
+          page = p;
+          renderTexts();
+        });
+      });
+
+      $("langBtn").addEventListener("click", () => setLang(lang === "ar" ? "en" : "ar"));
+
+      // PDF
+      $("openPdfBtn").addEventListener("click", openPdf);
+      $("buildIndexBtn").addEventListener("click", buildIndex);
+      $("clearIndexBtn").addEventListener("click", clearIndex);
+      $("searchBtn").addEventListener("click", () => searchInIndex($("searchBox").value));
+      $("searchBox").addEventListener("keydown", (e) => { if (e.key === "Enter") searchInIndex($("searchBox").value); });
+
+      // رفع الملفات
+      setupFileUpload();
+
+      // Notes
+      $("notesTopic").addEventListener("change", loadNotesUI);
+      $("saveNotesBtn").addEventListener("click", () => {
+        const all = loadNotesAll();
+        all[keyNotes()] = $("notesArea").value;
+        saveNotesAll(all);
+        $("notesSaved").textContent = (lang === "ar") ? ("تم الحفظ: " + new Date().toLocaleString()) : ("Saved: " + new Date().toLocaleString());
+        toast((lang === "ar") ? "تم حفظ الملزمة" : "Notes saved");
+      });
+      $("exportNotesBtn").addEventListener("click", () => {
+        const all = loadNotesAll();
+        const payload = { grade, exportedAt: Date.now(), data: Object.fromEntries(Object.entries(all).filter(([k]) => k.startsWith(grade + "::"))) };
+        download("mulazama_" + grade + ".txt", JSON.stringify(payload, null, 2));
+      });
+      $("importNotesBtn").addEventListener("click", () => $("importNotesFile").click());
+      $("importNotesFile").addEventListener("change", async () => {
+        const f = $("importNotesFile").files[0];
+        if (!f) return;
+        const text = await f.text();
+        try {
+          const obj = JSON.parse(text);
+          const all = loadNotesAll();
+          for (const [k, v] of Object.entries(obj.data || {})) all[k] = v;
+          saveNotesAll(all);
+          loadNotesUI();
+          toast((lang === "ar") ? "تم الاستيراد" : "Imported");
+        } catch {
+          toast((lang === "ar") ? "ملف غير صالح" : "Invalid file");
+        }
+      });
+
+      // Solutions
+      $("solChapter").addEventListener("change", loadSolutionsUI);
+      $("saveSolBtn").addEventListener("click", () => {
+        const all = loadSolAll();
+        all[solKey()] = $("solArea").value;
+        saveSolAll(all);
+        $("solSaved").textContent = (lang === "ar") ? ("تم الحفظ: " + new Date().toLocaleString()) : ("Saved: " + new Date().toLocaleString());
+        toast((lang === "ar") ? "تم حفظ الحلول" : "Saved");
+      });
+      $("exportSolBtn").addEventListener("click", () => {
+        const all = loadSolAll();
+        const payload = { grade, exportedAt: Date.now(), data: Object.fromEntries(Object.entries(all).filter(([k]) => k.startsWith(grade + "::"))) };
+        download("solutions_" + grade + ".txt", JSON.stringify(payload, null, 2));
+      });
+
+      // Wazari
+      loadWazariUI();
+      $("wzYear").addEventListener("change", () => {
+        const o = ensureWz();
+        $("wzArea").value = o.years[$("wzYear").value] || "";
+      });
+      $("wzSave").addEventListener("click", () => {
+        const o = ensureWz();
+        o.years[$("wzYear").value] = $("wzArea").value;
+        saveWz(o);
+        $("wzSaved").textContent = (lang === "ar") ? ("تم الحفظ: " + new Date().toLocaleString()) : ("Saved: " + new Date().toLocaleString());
+        toast((lang === "ar") ? "تم" : "Saved");
+      });
+      $("wzNewYear").addEventListener("click", () => {
+        const y = prompt(lang === "ar" ? "اكتب السنة" : "Enter year");
+        if (!y) return;
+        const o = ensureWz();
+        o.years[String(y)] = o.years[String(y)] || "";
+        saveWz(o);
+        loadWazariUI();
+      });
+      $("wzDeleteYear").addEventListener("click", () => {
+        const y = $("wzYear").value;
+        if (!confirm(((lang === "ar") ? "حذف " : "Delete ") + y + "?")) return;
+        const o = ensureWz();
+        delete o.years[y];
+        saveWz(o);
+        loadWazariUI();
+      });
+      $("wzExport").addEventListener("click", () => {
+        const o = ensureWz();
+        download("wazari_g6.json", JSON.stringify(o, null, 2));
+      });
+      $("wzImport").addEventListener("click", () => $("wzFile").click());
+      $("wzFile").addEventListener("change", async () => {
+        const f = $("wzFile").files[0];
+        if (!f) return;
+        const text = await f.text();
+        try {
+          const obj = JSON.parse(text);
+          saveWz(obj);
+          loadWazariUI();
+          toast((lang === "ar") ? "تم الاستيراد" : "Imported");
+        } catch {
+          toast((lang === "ar") ? "ملف غير صالح" : "Invalid");
+        }
+      });
+
+      // AI
+      syncAIUI();
+      $("saveAI").addEventListener("click", () => {
+        const o = { provider: $("provider").value, apiKey: $("apiKey").value.trim(), proxyUrl: $("proxyUrl").value.trim() };
+        saveAIObj(o);
+        $("aiSaved").textContent = (lang === "ar") ? ("تم الحفظ: " + new Date().toLocaleString()) : ("Saved: " + new Date().toLocaleString());
+        toast((lang === "ar") ? "تم حفظ الإعدادات" : "Saved");
+      });
+
+      $("insertBookCite").addEventListener("click", () => {
+        if (!lastSearchSnips.length) {
+          toast((lang === "ar") ? "ابحث داخل الكتاب أولاً" : "Search first");
+          return;
+        }
+        const cite = lastSearchSnips.map(s => (lang === "ar" ? `[صفحة ${s.page}] ` : `[p${s.page}] `) + s.snip).join("\n\n");
+        $("q").value = ($("q").value ? ($("q").value + "\n\n") : "") + cite;
+        toast((lang === "ar") ? "تمت الإضافة" : "Added");
+      });
+
+      $("testAI").addEventListener("click", async () => {
+        try {
+          const ans = await callAI(lang === "ar" ? "اختبار: اشرح مفهوم المول" : "Test: explain mole");
+          addMsg("ai", ans);
+          toast((lang === "ar") ? "تم" : "OK");
+        } catch (e) {
+          console.error(e);
+          addMsg("ai", (lang === "ar" ? "فشل الاتصال.\n" : "Failed.\n") + e.message);
+          toast((lang === "ar") ? "فشل" : "Failed");
+        }
+      });
+
+      $("send").addEventListener("click", async () => {
+        const question = $("q").value.trim();
+        if (!question) return;
+        $("q").value = "";
+        addMsg("me", question);
+        addMsg("ai", (lang === "ar") ? "…" : "…");
+        const lastMsg = $("msgs").lastElementChild.querySelector(".bubble");
+        try {
+          const ans = await callAI(question);
+          lastMsg.lastChild.nodeValue = ans;
+        } catch (e) {
+          lastMsg.lastChild.nodeValue = (lang === "ar" ? "تعذر جلب الإجابة.\n\n" : "Failed.\n\n") + e.message;
+        }
+      });
+
+      $("clearChat").addEventListener("click", () => {
+        $("msgs").innerHTML = "";
+        toast((lang === "ar") ? "تم مسح" : "Cleared");
+      });
+
+      $("exportChat").addEventListener("click", () => {
+        const lines = [];
+        document.querySelectorAll("#msgs .msg").forEach(m => {
+          const isMe = m.classList.contains("me");
+          const txt = m.querySelector(".bubble").innerText.replace(/^(أنت|You)\n/, "").replace(/^(الذكاء|AI)\n/, "");
+          lines.push((isMe ? "ME: " : "AI: ") + txt);
+        });
+        download("chat.txt", lines.join("\n\n"));
+      });
+
+      // توليد AI للملزمة والحلول والوزاريات
+      $("aiGenerateNotesBtn").addEventListener("click", async () => {
+        const topic = $("notesTopic").value;
+        const prompt = (lang === "ar") ?
+          `اكتب شرحاً تفصيلياً للـ ${topic} لمرحلة ${grade} مع أمثلة حياتية. للمسائل: القانون ثم التعويض ثم الحساب. أضف 6 أسئلة تدريبية.` :
+          `Write detailed notes for ${topic} for ${grade}, everyday examples, formula→substitute→steps. Add 6 practice questions.`;
+        try {
+          const ans = await callAI(prompt);
+          $("notesArea").value = ($("notesArea").value ? ($("notesArea").value + "\n\n") : "") + ans;
+          toast((lang === "ar") ? "تم" : "Done");
+        } catch { toast((lang === "ar") ? "فشل" : "Failed"); }
+      });
+
+      $("aiGenerateSolBtn").addEventListener("click", async () => {
+        const ch = $("solChapter").value;
+        const prompt = (lang === "ar") ?
+          `اكتب حلولاً نموذجية لـ ${ch} لمرحلة ${grade}: المطلوب/المعطيات/القانون/التعويض/الحساب/النتيجة+الوحدة.` :
+          `Write model solutions for ${ch} in ${grade}: asked/given/formula/substitute/steps/final+units.`;
+        try {
+          const ans = await callAI(prompt);
+          $("solArea").value = ($("solArea").value ? ($("solArea").value + "\n\n") : "") + ans;
+          toast((lang === "ar") ? "تم" : "Done");
+        } catch { toast((lang === "ar") ? "فشل" : "Failed"); }
+      });
+
+      $("aiWzSolve").addEventListener("click", async () => {
+        if (grade !== "g6") { toast((lang === "ar") ? "للسادس فقط" : "G6 only"); return; }
+        const y = $("wzYear").value;
+        const prompt = (lang === "ar") ?
+          `حلّل أسئلة وزاري سنة ${y} واكتب حلول نموذجية خطوة بخطوة وصنّفها حسب الموضوع.` :
+          `For Wazari ${y}, write step-by-step model solutions and tag by topic.`;
+        try {
+          const ans = await callAI(prompt);
+          $("wzArea").value = ($("wzArea").value ? ($("wzArea").value + "\n\n") : "") + ans;
+          toast((lang === "ar") ? "تم" : "Done");
+        } catch { toast((lang === "ar") ? "فشل" : "Failed"); }
+      });
+
+      // التهيئة
+      function init() {
+        document.documentElement.lang = lang;
+        document.documentElement.dir = (lang === "ar") ? "rtl" : "ltr";
+        if (grade !== "g6" && page === "wazari") page = "book";
+        renderTexts();
+        setIndexStatus();
+        loadNotesUI();
+        loadSolutionsUI();
+        loadWazariUI();
+        syncAIUI();
+        addMsg("ai", (lang === "ar") ?
+          "مرحباً Ammar Nasir Hussein al-Mantafji 👋\nاختر المرحلة، افتح الكتاب، ابنِ الفهرس، ثم اسألني. يمكنك أيضاً رفع ملف PDF يدوياً إذا لم يعمل المسار." :
+          "Hi Ammar Nasir Hussein al-Mantafji 👋\nPick a grade, open PDF, build index, then ask. You can also upload a PDF file manually if the path doesn't work.");
+      }
+      init();
+    })();
   </script>
 </body>
 </html>
